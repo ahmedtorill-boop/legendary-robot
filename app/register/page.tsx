@@ -36,4 +36,4 @@ export default function Register() {
       <p className="text-sm">لديك حساب؟ <Link href="/login" className="text-brand underline">تسجيل الدخول</Link></p>
     </form>
   );
-}---
+}
