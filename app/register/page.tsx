@@ -18,7 +18,7 @@ export default function Register() {
     if (pw.length < 8) return setMsg('كلمة المرور 8 أحرف على الأقل');
     setBusy(true);
     const { data, error } = await supabase.auth.signUp({ email: phoneToEmail(ph), password: pw });
-    if (error || !data.user) { setBusy(false); return setMsg(error?.message.includes('registered') ? 'هذا الرقم مسجل بالفعل' : 'تعذر إنشاء الحساب'); }
+    if (error || !data.user) { setBusy(false); return setMsg(error?.message.includes('registered') ? 'هذا الرقم مسجل بالفعل' : 'تعذر إنشاء الحساب: ' + (error?.message ?? '')); }
     if (!data.session) { setBusy(false); return setMsg('إعدادات الدخول في Supabase تحتاج ضبطاً (راجع README)'); }
     const { error: pe } = await supabase.from('profiles').insert({ id: data.user.id, full_name: name.trim(), phone: ph });
     setBusy(false);
@@ -36,4 +36,4 @@ export default function Register() {
       <p className="text-sm">لديك حساب؟ <Link href="/login" className="text-brand underline">تسجيل الدخول</Link></p>
     </form>
   );
-}
+}---
